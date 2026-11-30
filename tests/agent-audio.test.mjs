@@ -17,8 +17,8 @@ test('Five-question listening controls exist BEFORE answer choices and have slow
   assert.ok(render.includes('▶ 聽題目'));
   assert.ok(render.includes('◁ 慢速聽題'));
   assert.ok(render.indexOf('▶ 聽題目')<render.lastIndexOf('<div class="choices">'));
-  assert.ok(script.includes("tts(t.dataset.speak,false)"));
-  assert.ok(script.includes("tts(t.dataset.slow,true)"));
+  assert.ok(script.includes("QUIZ_AUDIO_FILES[thai]?playQuizClip(thai,false):tts(thai,false)"));
+  assert.ok(script.includes("QUIZ_AUDIO_FILES[thai]?playQuizClip(thai,true):tts(thai,true)"));
   assert.ok(script.includes("utter.lang='th-TH'"));
 });
 test('Model explanations require canonical Thai words and known correct answers',()=>{
