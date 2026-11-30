@@ -24,5 +24,17 @@ export default{async fetch(request,env){
   try{parsed=JSON.parse(str)}catch{const m=str.match(/\{[\s\S]*\}/);if(m)parsed=JSON.parse(m[0])}
  }catch{return send({ok:false,error:'AI 暫時無法回應，請使用內建教材'},503,origin)}
  if(!check(parsed))return send({ok:false,error:'AI 回應未通過驗證，請使用內建教材'},502,origin);
+ if(selectedModel===QWEN_MODEL){
+  // The experimental Qwen output must agree with the stable model. Disagreement is not an "alternative correct answer".
+  try{
+    const checkModel=await env.AI.run(MODEL,{messages:[{role:'system',content:PROMPT},{role:'user',content:JSON.stringify({text,mode:x.mode,level:x.level,style:x.style,speaker:x.speaker})}],temperature:0.1,max_completion_tokens:850,chat_template_kwargs:{enable_thinking:false}});
+    const text2=typeof checkModel.response==='string'?checkModel.response:checkModel.choices?.[0]?.message?.content||'';
+    let ref;
+    try{ref=JSON.parse(text2)}catch{const m=text2.match(/\{[\s\S]*\}/);if(m)ref=JSON.parse(m[0])}
+    if(!check(ref)||ref.thai.replace(/\s+/g,'')!==parsed.thai.replace(/\s+/g,'')){
+      return send({ok:false,error:'Qwen 與 Gemma 翻譯不一致，為避免教錯已阻擋。請改用 Gemma 4 或內建教材。',modelComparison:'mismatch'},422,origin);
+    }
+  }catch{return send({ok:false,error:'Qwen 的交叉檢查暫時無法完成，請改用 Gemma 4。'},503,origin)}
+ }
  return send({ok:true,result:{thai:parsed.thai.slice(0,230),zh:parsed.zh.slice(0,250),en:parsed.en.slice(0,300),explanation:parsed.explanation.slice(0,500),words:parsed.words.slice(0,15).map(w=>({thai:w.thai.slice(0,55),zh:w.zh.slice(0,90),en:w.en.slice(0,100)}))},source:'AI translation requires language verification',model:selectedModel},200,origin);
 }};
