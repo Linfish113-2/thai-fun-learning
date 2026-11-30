@@ -52,3 +52,12 @@
 - [自動化品質測試](tests/quality.test.mjs)
 
 仍須真人瀏覽器、跨裝置發音與完整語言品質驗收。
+
+
+## 2026-11-30 進階版成果與後端
+
+- 規則式推薦延伸到內建句子、AI 模型選工具的單步教練、逐詞學習分析與 JSON 備份。
+- 新版 AI 翻譯：`cloudflare/ai-translate-worker.js`（Gemma 4，格式驗證與頻率限制）。原版翻譯曾出現語言品質錯誤，因此新版改用獨立 Worker；仍需人工核對泰文自然度。
+- 新版 AI 教練：`cloudflare/ai-coach-worker.js`，同樣保留規則式備援。
+- GitHub Actions 自動執行 `tests/quality.test.mjs`（八項檢查）。
+- 詳細驗收見 `THAI_FUN_2_TEST_PLAN.md`；語言限制見 `THAI_CONTENT_AUDIT.md`。
