@@ -1,0 +1,54 @@
+name: Generate 50 Thai WAV pronunciation clips (noncommercial)
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate_thai_audio.py
+      - .github/workflows/thai-audio.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Thai TTS model runtime (CPU)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'transformers>=4.40,<5' 'numpy<3' sentencepiece safetensors
+      - name: Generate 50 Thai WAV clips
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: python scripts/generate_thai_audio.py
+      - name: Check generated audio resources
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          data=json.loads(Path("audio/manifest.json").read_text())
+          assert len(data["words"])==50
+          for p in data["words"].values():
+              with wave.open(p) as w:
+                  assert w.getnframes()>1000 and w.getframerate()>1000
+          print("Audio manifest and all 50 WAV files passed")
+          PY
+      - name: Commit generated audio to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/
+          if git diff --cached --quiet; then
+            echo "Audio already generated"; exit 0
+          fi
+          git commit -m "assets: generate Thai WAV clips for 50 quiz words"
+          git push origin HEAD:main

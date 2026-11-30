@@ -21,7 +21,7 @@
 <main class="shell section"><div class="notice" role="status"><strong>Thai Fun 2.0 進階版：</strong>已提供內建教材、詞彙卡片、收藏、學習紀錄及五題測驗。<strong>即時 AI 翻譯與分析已接入測試</strong>，內建教材優先；測驗與個人化推薦使用內建題庫及固定規則；這不是 AI 自主選用工具。AI 回答不代表已通過語言品質驗收。未核對的拼音一律標示待核對。請勿輸入敏感個人資訊。</div>
 <section id="page-learn" class="page"><div class="layouttwo"><div><div class="panel"><div class="pagehead"><div><h2>開始學習 Thai</h2><p>一個詞、一句話，慢慢練習就很棒。</p></div><span class="pill">AI 試用版</span></div><div class="modebar" role="group" aria-label="輸入模式"><button class="active" data-mode="auto">智慧辨識</button><button data-mode="sentence">泰文拆解</button><button data-mode="word">單字學習</button><button data-mode="translate">中文翻泰</button></div><label class="inputlabel" for="learnInput">輸入泰文或繁體中文</label><textarea id="learnInput" placeholder="ลองพิมพ์ภาษาไทย... 例如：ฉันชอบกินข้าว" maxlength="400"></textarea><div class="actionrow"><span class="hint" id="counter">0 / 100 字</span><span class="hint">最多 100 字，不會自動截斷</span></div><div class="fields"><div class="field"><label for="difficulty">學習難度</label><select id="difficulty"><option value="beginner">初級 Beginner</option><option value="intermediate">中級 Intermediate</option><option value="advanced">進階 Advanced</option></select></div><div class="field"><label for="toneStyle">翻譯語氣</label><select id="toneStyle"><option value="casual">日常口語</option><option value="polite">禮貌／正式</option></select></div><div class="field"><label for="speaker">說話者偏好</label><select id="speaker"><option value="none">不指定</option><option value="female">女性常用表達</option><option value="male">男性常用表達</option></select></div><div class="field"><label for="slowRate">慢速發音速度</label><select id="slowRate"><option value="0.50">逐音節慢速 0.50×</option><option value="0.68">一般慢速 0.68×</option></select></div><div class="field"><label for="aiModel">AI 翻譯模型</label><select id="aiModel"><option value="gemma">Gemma 4（預設）</option><option value="qwen">Qwen 3.8（實驗）</option></select></div></div><div class="actionrow"><span class="hint">未收錄內容可用 Workers AI 生成；語氣與說話者設定會送交後端。免費額度耗盡時可能暫停。</span><button class="btn" id="analyzeBtn">開始分析 ↗</button></div><div class="smallcap">試試這些句子</div><div class="quick" id="quickExamples"></div></div><div id="aiStatus" class="soft hidden" role="status" aria-live="polite" style="margin-top:16px"></div><div id="learnResults" class="results" aria-live="polite"></div></div><aside><div class="panel"><div class="pagehead"><div><h2 style="font-size:23px">今日小練習</h2><p>每次五題，一起累積進步</p></div></div><p class="strip">Thai Fun — 看泰文選中文意思</p><button class="btn" id="goQuiz" style="width:100%">開始五題測驗 →</button><div class="smallcap">學習小提醒</div><div class="soft">聲調不是只看泰文字母上的符號。請搭配經詞典核對的拼音與語音練習。</div><div class="smallcap">資料與發音</div><p class="tiny">部分詞彙有字典式與口語讀法。此原型使用 Kaikki／Wiktionary 衍生的發音資料，整句自然度尚待最終核對。語音播放則依裝置可用的泰語語音而異。</p></div></aside></div></section>
 <section id="page-vocab" class="page hidden"><div class="panel"><div class="pagehead"><div><h2>主題詞庫</h2><p>五種生活情境，共 50 個常用詞彙</p></div><span class="pill">50 WORDS</span></div><div class="vocabtools"><input type="text" id="vocabSearch" aria-label="搜尋單字" placeholder="搜尋泰文、中文或英文…"><select id="categoryFilter" aria-label="選擇情境"><option value="all">全部情境</option><option value="daily_life">日常生活</option><option value="friends_chat">朋友聊天</option><option value="food_drink">餐飲用語</option><option value="travel_transport">旅遊與交通</option><option value="school_study">學校與學習</option></select></div><p class="strip" id="vocabCount"></p><div id="vocabList" class="vocabgrid"></div></div></section>
-<section id="page-quiz" class="page hidden"><div class="panel"><div class="pagehead"><div><h2>Thai Fun 2.0 測驗</h2><p>看泰文、選中文，並依照學習表現安排下一輪複習。</p></div><span class="pill">5 QUESTIONS</span></div><div id="personalReviewArea" class="soft" aria-live="polite" style="margin-bottom:22px"></div><div id="coachOutput" class="soft hidden" role="status" aria-live="polite" style="margin-bottom:22px"></div><div id="quizAIStatus" class="tiny" aria-live="polite"></div><div id="quizArea" class="quizbox" aria-live="polite"></div></div></section>
+<section id="page-quiz" class="page hidden"><div class="panel"><div class="pagehead"><div><h2>Thai Fun 2.0 測驗</h2><p>看泰文、選中文，並依照學習表現安排下一輪複習。</p></div><span class="pill">5 QUESTIONS</span></div><div id="personalReviewArea" class="soft" aria-live="polite" style="margin-bottom:22px"></div><div id="coachOutput" class="soft hidden" role="status" aria-live="polite" style="margin-bottom:22px"></div><div id="quizAIStatus" class="tiny" aria-live="polite"></div><div id="demo2of5" class="soft hidden" role="region" aria-label="2/5 學習展示" style="margin:16px 0"></div><div id="quizArea" class="quizbox" aria-live="polite"></div></div></section>
 <section id="page-saved" class="page hidden"><div class="split"><div class="panel"><div class="pagehead"><div><h2>我的收藏</h2><p>喜歡的單字與句子都收藏在這裡</p></div></div><div id="favoriteList"></div></div><div class="panel"><div class="pagehead"><div><h2>學習紀錄</h2><p>儲存在此瀏覽器，不跨裝置同步</p></div></div><div class="stats" id="learningStats"></div><div style="display:flex;justify-content:space-between;align-items:center"><div class="smallcap">最近查詢</div><button class="mutebutton" id="clearHistory">清除歷史</button></div><div id="historyList"></div><div style="display:flex;justify-content:space-between;align-items:center"><div class="smallcap">最近測驗</div><button class="mutebutton" id="clearQuizHistory">清除成績</button></div><div id="quizProgressChart" aria-label="歷次測驗正確題數趨勢"></div><div id="quizHistoryList"></div><div class="smallcap">個人化弱點統計</div><div id="wordProgressList"></div><div style="margin:10px 0 19px"><button class="mutebutton" id="exportLearningData">匯出學習紀錄 JSON（備份）</button></div><div class="smallcap">錯題複習</div><div id="wrongList"></div></div></div></section></main>
 <footer class="foot"><div class="shell">Thai Fun · 泰文學習網站原型 ｜ 免費教材、互動測驗、即時 AI 試用、瀏覽器本機收藏<br>語言資料整理參考 <a href="https://kaikki.org/dictionary/Thai/" target="_blank" rel="noopener noreferrer">Kaikki / Wiktionary</a>（原始詞典依其 CC BY-SA／GFDL 相關授權條件使用；使用前請查核具體來源與署名義務）、PyThaiNLP（Apache 2.0）。本文學習選詞、翻譯草稿及介面並非官方字典或泰語母語者認證成果。<br>部分瀏覽器可能不提供泰語語音；即時 AI 內容仍待語言核對；新版 AI API 已設置基本流量限制，仍需留意免費額度。</div></footer><div class="toast hidden" id="toast" role="status" aria-live="polite"></div><div id="ttsFallback" class="tts-fallback hidden" role="status" aria-live="polite"><div><strong>無法使用本機泰語語音</strong><p id="ttsFallbackReason">目前裝置未提供可用的泰語語音。</p><p class="tiny">可自行選擇前往 Google 翻譯播放泰語；點擊後泰文會傳送到 Google。</p></div><div class="actionrow"><button class="btn mini" id="openExternalTTS">前往第三方泰語發音</button><button class="btn outline mini" id="closeTTSFallback">關閉</button></div></div>
 <script>
@@ -54,6 +54,36 @@ function openExternalTTS(){
   const url='https://translate.google.com/?sl=th&tl=zh-TW&text='+encodeURIComponent(pendingFallbackThai)+'&op=translate';
   window.open(url,'_blank','noopener,noreferrer');
 }
+
+// The 50 WAV clips are generated from an attributed Thai TTS model and committed under audio/.
+// Playback is user-initiated; absent or failed files fall back to native Thai speech synthesis.
+let currentQuizAudio=null;
+const QUIZ_AUDIO_FILES=Object.fromEntries(DATA.words.map((w,i)=>[w.thai,
+  'audio/word-'+String(i+1).padStart(2,'0')+'.wav']));
+function playQuizClip(thai,slow=false){
+  const file=QUIZ_AUDIO_FILES[thai];
+  if(!file){tts(thai,slow);return}
+  if(currentQuizAudio){currentQuizAudio.pause();currentQuizAudio.currentTime=0}
+  if(!('Audio' in window)){tts(thai,slow);return}
+  const clip=new Audio(file);
+  clip.preload='auto';
+  clip.playbackRate=slow?(Number(store.slowRate)===0.68?0.68:0.50):1;
+  clip.preservesPitch=true;
+  currentQuizAudio=clip;
+  let switched=false;
+  const fallback=()=>{
+    if(switched||currentQuizAudio!==clip)return;
+    switched=true;
+    showToast('泰文 WAV 音檔未載入，已改用裝置泰語語音');
+    tts(thai,slow);
+  };
+  clip.onerror=fallback;
+  try{
+    const attempt=clip.play();
+    if(attempt&&typeof attempt.catch==='function')attempt.catch(fallback);
+  }catch{fallback()}
+}
+
 function tts(thai,slow=false){
   const text=String(thai||'').slice(0,150);
   if(!text)return;
@@ -150,16 +180,16 @@ function setupExamples(){const examples=[['ฉันชอบกินข้า�
 function renderVocab(){const query=normalized($('vocabSearch').value);const category=$('categoryFilter').value;const items=DATA.words.filter(w=>(category==='all'||w.category===category)&&(!query||normalized([w.thai,w.zh,w.en,w.roman].join(' ')).includes(query)));$('vocabCount').textContent=`找到 ${items.length} 個單字 · 點播放可練習發音`;$('vocabList').innerHTML=items.length?items.map(w=>wordHTML(w)).join(''):'<div class="empty">沒有符合條件的詞彙。</div>'}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // Thai Fun 2.0: 規則式推薦（不使用模型自主決策），僅利用本機資料。
-function getReviewPlan(){
-  const stats=store.wordStats;
-  const record=store.quizHistory[0];
+function getReviewPlan(source=store){
+  const stats=source.wordStats;
+  const record=source.quizHistory[0];
   const score=record&&Number.isInteger(record.score)&&record.score>=0&&record.score<=5?record.score:null;
   const all=DATA.words;
   const count=(w,key)=>Math.max(0,Number(stats[w.thai]?.[key])||0);
-  const needsReview=w=>store.wrong.includes(w.thai)||(count(w,'incorrect')>0&&count(w,'streak')<2);
+  const needsReview=w=>source.wrong.includes(w.thai)||(count(w,'incorrect')>0&&count(w,'streak')<2);
   const weak=all.filter(needsReview).sort((a,b)=>{
-    const aPriority=count(a,'incorrect')-count(a,'correct')*0.15+(store.wrong.includes(a.thai)?2:0);
-    const bPriority=count(b,'incorrect')-count(b,'correct')*0.15+(store.wrong.includes(b.thai)?2:0);
+    const aPriority=count(a,'incorrect')-count(a,'correct')*0.15+(source.wrong.includes(a.thai)?2:0);
+    const bPriority=count(b,'incorrect')-count(b,'correct')*0.15+(source.wrong.includes(b.thai)?2:0);
     return bPriority-aPriority;
   });
   const unseen=all.filter(w=>count(w,'attempts')===0);
@@ -203,8 +233,8 @@ function renderReviewPanel(){
     '<p class="tiny">本輪建議 5 題：待加強 '+plan.weakCount+' 題、尚未練習 '+plan.unseenCount+' 題，不足以其他教材補足。</p>'+
     rows+'<div class="smallcap" style="margin-top:16px">依推薦單字延伸學習的句子</div>'+examples+
     '<p class="tiny">'+esc(getStudyTip(plan))+'</p>'+
-    '<div class="actionrow"><button class="btn" id="startPersonalQuiz">開始個人化五題測驗 →</button><button class="btn outline" id="startAIQuiz">AI 挑題（內建題庫）</button><button class="btn outline" id="askAICoach">請 AI 教練給我建議</button></div>'+
-    '<p class="tiny" style="margin-bottom:0">規則式複習可直接使用；AI 教練另外透過 Cloudflare Workers AI 自主選擇一項已核准工具（讀弱點、查例句或讀計畫）再撰寫參考建議。若 AI 失敗會自動備援。</p>';
+    '<div class="actionrow"><button class="btn" id="startPersonalQuiz">開始個人化五題測驗 →</button><button class="btn outline" id="startAIQuiz">AI 挑題（內建題庫）</button><button class="btn outline" id="startDeepPlan">AI 多步驟規劃並測驗</button><button class="btn outline" id="askAICoach">請 AI 教練給我建議</button></div>'+
+    '<p class="tiny" style="margin-bottom:0">規則式複習可直接使用；AI 教練可選工具，也能執行受限多步驟規劃與檢查；AI 失敗時改用本地規則。</p>';
 }
 
 const API_COACH='https://thai-fun-coach-2.auxxer20y.workers.dev/api/coach';
@@ -325,6 +355,124 @@ async function startAIQuiz(){
     feedback.textContent='AI 暫時無法選題，已切換到規則式個人化五題（'+(e.name==='AbortError'?'逾時':e.message)+'）。';
   }finally{clearTimeout(timeout);aiQuizBusy=false;if(button)button.disabled=false}
 }
+
+async function requestDeepPlan(){
+  if(aiQuizBusy)return;
+  aiQuizBusy=true;
+  const btn=$('startDeepPlan'),status=$('quizAIStatus'),box=$('coachOutput');
+  if(btn)btn.disabled=true;
+  status.textContent='多步驟規劃中：正在分析錯題、搜尋內建句子、產生計畫並檢查結果…';
+  const plan=getReviewPlan();
+  const candidates=[...plan.items,...DATA.words.filter(w=>!plan.items.some(x=>x.thai===w.thai))]
+    .slice(0,20);
+  const context={
+    score:plan.score,
+    candidates:candidates.map(w=>({thai:w.thai,zh:w.zh,incorrect:Number(store.wordStats[w.thai]?.incorrect)||0,attempts:Number(store.wordStats[w.thai]?.attempts)||0})),
+    sentences:DATA.sentences.map(x=>({thai:x.thai,zh:x.zh}))
+  };
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),40000);
+  try{
+    const res=await fetch(API_COACH.replace('/api/coach','/api/plan'),{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(context),signal:controller.signal
+    });
+    const json=await res.json();
+    if(!res.ok||!Array.isArray(json.selected)||json.selected.length!==5||
+       new Set(json.selected).size!==5||!json.selected.every(t=>candidates.some(w=>w.thai===t)&&WORDS[t])){
+      throw Error(json.error||'多步驟計畫未通過核對');
+    }
+    const names={read_wrong_answers:'讀取錯題統計',find_example_sentences:'查詢既有例句',
+      build_study_plan:'建立規則式學習計畫',model_propose_plan:'AI 提出五詞計畫',
+      reflect_and_validate:'AI 審查及詞庫驗證'};
+    const trace=Array.isArray(json.steps)?json.steps.map((step,i)=>
+      '<li>'+(i+1)+'. '+esc(names[step.tool]||step.tool)+'</li>').join(''):'';
+    box.classList.remove('hidden');
+    box.innerHTML='<b>AI 多步驟規劃紀錄（受限的 Agent 工作流程）</b>'+
+      '<p>'+esc(json.reason||'根據目前成績安排學習')+'</p>'+
+      '<ol style="padding-left:20px;line-height:1.7">'+trace+'</ol>'+
+      '<p class="tiny">'+esc(json.reflection||'已驗證五個詞彙')+'</p>'+
+      '<p class="tiny">AI 的規劃與文字僅供參考；測驗答案固定來自詞庫，不是完全自主無限制 Agent。</p>';
+    quiz={questions:shuffle(json.selected.map(t=>WORDS[t])).map(w=>quizItem(w,DATA.words)),
+      index:0,finish:false,mode:'planned'};
+    navigate('quiz');
+    status.textContent='AI 已完成分步規劃與核對，開始五題複習。';
+  }catch(e){
+    startPersonalQuiz();
+    status.textContent='AI 多步驟規劃暫時無法使用，已自動採用規則式推薦（'+(e.name==='AbortError'?'逾時':e.message)+'）。';
+  }finally{clearTimeout(timeout);aiQuizBusy=false;if(btn)btn.disabled=false}
+}
+function getWrongQuestions(q){
+  return q.questions.filter(x=>x.pick!==null&&x.choices[x.pick]!==x.answer);
+}
+function renderWrongExplanationItems(items){
+  return items.map(x=>{
+    const w=WORDS[x.thai];
+    return '<div class="quiz-answer-row"><div><b lang="th">'+esc(x.thai)+'</b> · '+esc(w?.zh||'')+
+      '<p style="margin:6px 0;line-height:1.65">'+esc(x.explanation)+'</p>'+
+      '<p class="tiny">'+esc(x.tip)+'</p>'+
+      '</div><button class="mutebutton" data-speak="'+esc(x.thai)+'">▶ 聽這個字</button></div>';
+  }).join('');
+}
+async function explainWrongAnswers(){
+  if(!quiz||!quiz.finish||quiz.explainBusy)return;
+  const wrong=getWrongQuestions(quiz),root=$('quizExplanationPanel');
+  if(!wrong.length){showToast('這次全部答對，不需要錯題解釋');return}
+  quiz.explainBusy=true;
+  const button=$('explainWrongAnswers');if(button)button.disabled=true;
+  root.innerHTML='<p class="tiny">AI 正在逐題分析選錯的中文與固定詞庫答案…</p>';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  try{
+    const response=await fetch(API_COACH.replace('/api/coach','/api/explain'),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({wrong:wrong.map(q=>({thai:q.thai,picked:q.choices[q.pick]}))}),signal:controller.signal
+    });
+    const json=await response.json();
+    const items=Array.isArray(json.items)?json.items:null;
+    if(!response.ok||!items||items.length!==wrong.length||
+      !items.every((v,i)=>v.thai===wrong[i].thai&&typeof v.explanation==='string'&&typeof v.tip==='string'))throw Error(json.error||'錯題回應未通過驗證');
+    quiz.explanations=items;
+    if(store.quizHistory[0]&&Array.isArray(store.quizHistory[0].answers)&&
+      store.quizHistory[0].answers.length===quiz.questions.length){
+      store.quizHistory[0].explanations=items;
+      persist();
+    }
+    root.innerHTML='<b>逐題學習解釋</b>'+renderWrongExplanationItems(items)+
+      '<p class="tiny">'+esc(json.source==='ai-generated-unverified'?'由 AI 解釋，尚待語言核對；答案仍以固定詞庫為準。':'AI 未能提供有效解釋，已改用固定詞庫的備援說明。')+'</p>';
+  }catch(error){
+    const items=wrong.map(q=>({thai:q.thai,explanation:'這題選了「'+q.choices[q.pick]+'」，內建正確答案是「'+q.answer+'」。',
+      tip:'先聽泰語發音，再遮住中文重新回想。'}));
+    quiz.explanations=items;
+    root.innerHTML='<b>固定詞庫錯題提示（AI 暫不可用）</b>'+renderWrongExplanationItems(items);
+  }finally{clearTimeout(timer);quiz.explainBusy=false;if(button)button.disabled=false}
+}
+function showTwoOfFiveDemo(){
+  // Reuse the same getReviewPlan() algorithm; never alter the user's localStorage.
+  const sample=DATA.words.slice(0,5);
+  const mistakes=sample.slice(0,3);
+  const demoStore={wordStats:{},wrong:mistakes.map(w=>w.thai),
+    quizHistory:[{date:new Date().toISOString(),score:2,wrong:mistakes.map(w=>w.thai)}]};
+  sample.forEach((w,i)=>{
+    demoStore.wordStats[w.thai]={attempts:1,correct:i>=3?1:0,incorrect:i<3?1:0,streak:i>=3?1:0};
+  });
+  const plan=getReviewPlan(demoStore),root=$('demo2of5');
+  root.classList.remove('hidden');
+  root.innerHTML='<div class="pagehead"><div><h3>2 / 5 分操作示範（不影響你的紀錄）</h3>'+
+    '<p>使用和正式網站完全相同的規則式推薦演算法</p></div><button class="mutebutton" id="closeTwoOfFiveDemo">關閉</button></div>'+
+    '<p><b>五題模擬：</b>答對 2 題、答錯 3 題</p>'+
+    '<p><b>三個錯題：</b>'+mistakes.map(w=>'<span lang="th">'+esc(w.thai)+'</span>（'+esc(w.zh)+'）').join('、')+'</p>'+
+    '<p><b>下一輪五個推薦詞：</b>'+plan.items.map(w=>'<span lang="th">'+esc(w.thai)+'</span>').join('、')+'</p>'+
+    '<p class="tiny">已優先選入 '+plan.weakCount+' 個弱點詞；推薦資料取自內建 50 詞，不重複、未儲存示範分數。</p>'+
+    '<button class="btn outline mini" id="startDemoReview">以這個清單做五題（正式作答會儲存）</button>';
+  root.dataset.items=plan.items.map(x=>x.thai).join('|');
+}
+function startDemoReview(){
+  const chosen=$('demo2of5').dataset.items.split('|').map(x=>WORDS[x]).filter(Boolean);
+  if(chosen.length!==5||new Set(chosen.map(x=>x.thai)).size!==5)return;
+  quiz={questions:chosen.map(w=>quizItem(w,DATA.words)),index:0,finish:false,mode:'demo-review'};
+  $('demo2of5').classList.add('hidden');
+  navigate('quiz');
+}
+
 function startPersonalQuiz(){
   const plan=getReviewPlan();
   quiz={questions:shuffle(plan.items).map(w=>quizItem(w,DATA.words)),index:0,finish:false,mode:'personal'};
@@ -368,9 +516,9 @@ function nextQuestion(){
   const coach=$('coachOutput');if(coach){coach.classList.add('hidden');coach.textContent='';}
   renderQuiz();
 }
-function renderQuiz(){const root=$('quizArea');if(!quiz){root.innerHTML=`<div class="quiznumber">READY WHEN YOU ARE</div><p class="quizthai" lang="th" style="margin:24px 0 9px">พร้อมไหม?</p><p class="quizquestion">準備好了嗎？從 50 個內建詞彙中隨機抽五題。</p><div class="soft" style="text-align:left">本版測驗使用內建詞庫與答案核對，不是假裝 AI 即時出題。<br>每題三個中文選項，答題後立即顯示回饋。</div><button class="btn" id="startQuiz" style="margin-top:24px">開始五題測驗 →</button>`;return}
-if(quiz.finish){const n=quiz.questions.filter(q=>q.choices[q.pick]===q.answer).length;root.innerHTML=`<div class="quiznumber">COMPLETED</div><div class="score">${n}<span style="font-size:27px;color:#bda28e"> / 5</span></div><h3>${n===5?'太棒了！全對 ✨':'完成了，再進步一點點！'}</h3><p class="muted">${n} 題正確・${5-n} 題錯誤</p><div class="soft" style="text-align:left"><b>本次錯題：</b>${quiz.questions.filter(q=>q.choices[q.pick]!==q.answer).map(q=>`<div>${esc(q.thai)} — ${esc(q.answer)}</div>`).join('')||'沒有錯題！'}</div><div class="actionrow" style="justify-content:center"><button class="btn" id="restartQuiz">再玩一次</button><button class="btn outline" data-goto="saved">查看錯題紀錄</button></div>`;return}
-const q=quiz.questions[quiz.index],done=q.pick!==null,correct=done&&q.choices[q.pick]===q.answer;root.innerHTML=`<div class="quiznumber">QUESTION ${quiz.index+1} OF 5</div><div class="progress"><span style="width:${(quiz.index+1)*20}%"></span></div><div class="quizthai" lang="th">${esc(q.thai)}</div><p class="quizquestion">這個泰文單字的中文意思是？</p><div class="choices">${q.choices.map((c,i)=>`<button class="choice ${done?(c===q.answer?'correct':q.pick===i?'wrong':''):''}" data-choice="${i}" ${done?'disabled':''}><span>${'ABC'[i]}</span>${esc(c)}</button>`).join('')}</div>${done?`<div class="feedback ${correct?'correct':'wrong'}"><b>${correct?'✓ 答對了！':'✕ 再記住這個字！'}</b><div>正確答案：${esc(q.answer)}</div><div>發音：${esc(q.roman)} <button class="mutebutton" data-speak="${esc(q.thai)}">▶ 播放泰語</button></div></div><button class="btn" id="nextQuestion">${quiz.index===4?'查看成績':'下一題 →'}</button>`:''}`}
+function renderQuiz(){const root=$('quizArea');if(!quiz){root.innerHTML=`<div class="quiznumber">READY WHEN YOU ARE</div><p class="quizthai" lang="th" style="margin:24px 0 9px">พร้อมไหม?</p><p class="quizquestion">準備好了嗎？從 50 個內建詞彙中隨機抽五題。</p><div class="soft" style="text-align:left">本版測驗使用內建詞庫與答案核對，不是假裝 AI 即時出題。<br>每題三個中文選項，答題後立即顯示回饋。</div><button class="btn" id="startQuiz" style="margin-top:24px">開始五題測驗 →</button><button class="btn outline" id="showTwoOfFiveDemo" style="margin-top:12px">觀看 2/5 個人化推薦示範</button>`;return}
+if(quiz.finish){const n=quiz.questions.filter(q=>q.choices[q.pick]===q.answer).length;root.innerHTML=`<div class="quiznumber">COMPLETED</div><div class="score">${n}<span style="font-size:27px;color:#bda28e"> / 5</span></div><h3>${n===5?'太棒了！全對 ✨':'完成了，再進步一點點！'}</h3><p class="muted">${n} 題正確・${5-n} 題錯誤</p><div class="soft" style="text-align:left"><b>本次錯題：</b>${quiz.questions.filter(q=>q.choices[q.pick]!==q.answer).map(q=>`<div>${esc(q.thai)} — ${esc(q.answer)}</div>`).join('')||'沒有錯題！'}</div><div class="actionrow" style="justify-content:center"><button class="btn" id="restartQuiz">再玩一次</button><button class="btn outline" data-goto="saved">查看錯題紀錄</button>${n<5?'<button class="btn outline" id="explainWrongAnswers">AI 逐題解釋錯題</button>':''}</div><div id="quizExplanationPanel" class="soft" style="margin-top:18px">${quiz.explanations?'<b>逐題複習提示</b>'+renderWrongExplanationItems(quiz.explanations):n<5?'按「AI 逐題解釋錯題」可取得每題的學習說明。':'這次全對，太棒了！'}</div>`;return}
+const q=quiz.questions[quiz.index],done=q.pick!==null,correct=done&&q.choices[q.pick]===q.answer;root.innerHTML=`<div class="quiznumber">QUESTION ${quiz.index+1} OF 5</div><div class="progress"><span style="width:${(quiz.index+1)*20}%"></span></div><div class="quizthai" lang="th">${esc(q.thai)}</div><div class="actionrow" style="justify-content:center;margin:11px 0 16px"><button class="btn" data-quiz-audio="${esc(q.thai)}" aria-label="播放第 ${quiz.index+1} 題的泰文 WAV 音檔">▶ 聽題目（音檔）</button><button class="btn outline" data-quiz-audio-slow="${esc(q.thai)}" aria-label="慢速播放第 ${quiz.index+1} 題音檔">◁ 慢速聽題</button></div><p class="tiny">按下播放即可聽泰文 AI 合成的 WAV 音檔；音檔尚待真人核對聲調。若音檔不存在或播放失敗，自動改用裝置泰語語音，仍可選外部發音網站。</p><p class="quizquestion">這個泰文單字的中文意思是？</p><div class="choices">${q.choices.map((c,i)=>`<button class="choice ${done?(c===q.answer?'correct':q.pick===i?'wrong':''):''}" data-choice="${i}" ${done?'disabled':''}><span>${'ABC'[i]}</span>${esc(c)}</button>`).join('')}</div>${done?`<div class="feedback ${correct?'correct':'wrong'}"><b>${correct?'✓ 答對了！':'✕ 再記住這個字！'}</b><div>正確答案：${esc(q.answer)}</div><div>發音：${esc(q.roman)} <button class="mutebutton" data-speak="${esc(q.thai)}">▶ 播放泰語</button></div></div><button class="btn" id="nextQuestion">${quiz.index===4?'查看成績':'下一題 →'}</button>`:''}`}
 function renderQuizProgress(){
   const el=$('quizProgressChart');
   if(!el)return;
@@ -387,7 +535,7 @@ renderWordProgress();
 renderQuizProgress();
 $('quizHistoryList').innerHTML=store.quizHistory.length?store.quizHistory.slice(0,shownQuizHistory).map((q,i)=>{
   const answers=Array.isArray(q.answers)?q.answers:[];
-  const modeName=({personal:'個人化',random:'一般',wrong:'錯題',ai:'AI 挑題'})[q.mode]||'一般';
+  const modeName=({personal:'個人化',random:'一般',wrong:'錯題',ai:'AI 挑題',planned:'AI 多步驟規劃','demo-review':'2/5 展示後正式練習'})[q.mode]||'一般';
   const date=new Date(q.date);
   const stamp=Number.isNaN(date.getTime())?'舊版紀錄':date.toLocaleString('zh-TW');
   const wrongCount=Array.isArray(q.wrong)?q.wrong.length:Math.max(0,5-(Number(q.score)||0));
@@ -398,7 +546,7 @@ $('quizHistoryList').innerHTML=store.quizHistory.length?store.quizHistory.slice(
       return '<div class="quiz-answer-row"><div><b>'+(n+1)+'. <span lang="th">'+esc(a.thai)+'</span> '+(correct?'✓':'✕')+'</b>'+
         '<div class="tiny">當時選擇：'+esc(a.picked||'未作答')+'｜正確答案：'+esc(a.correctAnswer||w?.zh||'未保存')+'</div>'+
         (w?'<div class="tiny">拼音：'+esc(w.roman)+'</div>':'')+
-        '</div><div><button class="mutebutton" data-open="w:'+esc(a.thai)+'">複習</button><button class="mutebutton" data-speak="'+esc(a.thai)+'">▶</button></div></div>';
+        '</div><div><button class="mutebutton" data-open="w:'+esc(a.thai)+'">複習</button><button class="mutebutton" data-speak="'+esc(a.thai)+'">▶</button></div></div>'+ (Array.isArray(q.explanations)?q.explanations.filter(e=>e.thai===a.thai).map(e=>'<p class="tiny">AI／詞庫解釋：'+esc(e.explanation)+'</p>').join(''):'');
     }).join(''):'<p class="tiny">這是舊版本成績，當時尚未儲存逐題選項，因此無法復原完整答案。</p>')+
     '</details>';
 }).join('')+
@@ -408,7 +556,7 @@ function openSaved(id){if(id.startsWith('w:')){const w=WORDS[id.slice(2)];if(!w)
 function openAiHistory(index){const h=store.history[index];if(!h||h.type!=='ai'||!h.result)return;activeMode=h.mode||'auto';$('learnInput').value=h.input;$('counter').textContent=graphemeCount(h.input)+' / 100 字';navigate('learn');output(renderAIResponse(h.result,h.mode||'sentence'),'ai','')}
 function confirmClear(type){if(type==='history'){if(confirm('確定清除全部查詢歷史？這無法復原。')){store.history=[];persist();renderSaved()}}if(type==='quiz'){if(confirm('確定清除全部測驗成績？')){store.quizHistory=[];persist();renderSaved()}}if(type==='wrong'){if(confirm('確定清除全部錯題？')){store.wrong=[];persist();renderSaved()}}}
 // Delegated handlers: external text is always escaped before use in markup.
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.page){navigate(t.dataset.page);return}if(t.dataset.mode){activeMode=t.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b===t));return}if(t.dataset.example){$('learnInput').value=t.dataset.example;$('counter').textContent=graphemeCount(t.dataset.example)+' / 100 字';analyze();return}if(t.dataset.speak){tts(t.dataset.speak,false);return}if(t.dataset.slow){tts(t.dataset.slow,true);return}if(t.dataset.copy){copyText(t.dataset.copy);return}if(t.dataset.fav){toggleFav(t.dataset.fav);return}if(t.dataset.choice!==undefined){chooseAnswer(Number(t.dataset.choice));return}if(t.dataset.goto){navigate(t.dataset.goto);return}if(t.dataset.open){openSaved(t.dataset.open);return}if(t.dataset.historyIndex!==undefined){openAiHistory(Number(t.dataset.historyIndex));return}if(t.dataset.aiWord){$('learnInput').value=t.dataset.aiWord;$('counter').textContent=graphemeCount(t.dataset.aiWord)+' / 100 字';runOnlineAI(t.dataset.aiWord,'word');return}if(t.id==='loadMoreQuizHistory'){shownQuizHistory+=20;renderSaved();return}if(t.id==='openExternalTTS'){openExternalTTS();return}if(t.id==='closeTTSFallback'){$('ttsFallback').classList.add('hidden');return}if(t.id==='askAICoach'){askCoach();return}if(t.id==='startAIQuiz'){startAIQuiz();return}if(t.id==='startPersonalQuiz'){startPersonalQuiz();return}if(t.id==='startQuiz'||t.id==='restartQuiz'){startQuiz();return}if(t.id==='nextQuestion'){nextQuestion();return}if(t.id==='redoWrong'){startQuiz(true);return}if(t.id==='clearWrong'){confirmClear('wrong');return}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.page){navigate(t.dataset.page);return}if(t.dataset.mode){activeMode=t.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b===t));return}if(t.dataset.example){$('learnInput').value=t.dataset.example;$('counter').textContent=graphemeCount(t.dataset.example)+' / 100 字';analyze();return}if(t.dataset.quizAudio){playQuizClip(t.dataset.quizAudio,false);return}if(t.dataset.quizAudioSlow){playQuizClip(t.dataset.quizAudioSlow,true);return}if(t.dataset.speak){tts(t.dataset.speak,false);return}if(t.dataset.slow){tts(t.dataset.slow,true);return}if(t.dataset.copy){copyText(t.dataset.copy);return}if(t.dataset.fav){toggleFav(t.dataset.fav);return}if(t.dataset.choice!==undefined){chooseAnswer(Number(t.dataset.choice));return}if(t.dataset.goto){navigate(t.dataset.goto);return}if(t.dataset.open){openSaved(t.dataset.open);return}if(t.dataset.historyIndex!==undefined){openAiHistory(Number(t.dataset.historyIndex));return}if(t.dataset.aiWord){$('learnInput').value=t.dataset.aiWord;$('counter').textContent=graphemeCount(t.dataset.aiWord)+' / 100 字';runOnlineAI(t.dataset.aiWord,'word');return}if(t.id==='loadMoreQuizHistory'){shownQuizHistory+=20;renderSaved();return}if(t.id==='openExternalTTS'){openExternalTTS();return}if(t.id==='closeTTSFallback'){$('ttsFallback').classList.add('hidden');return}if(t.id==='startDeepPlan'){requestDeepPlan();return}if(t.id==='explainWrongAnswers'){explainWrongAnswers();return}if(t.id==='showTwoOfFiveDemo'){showTwoOfFiveDemo();return}if(t.id==='closeTwoOfFiveDemo'){$('demo2of5').classList.add('hidden');return}if(t.id==='startDemoReview'){startDemoReview();return}if(t.id==='askAICoach'){askCoach();return}if(t.id==='startAIQuiz'){startAIQuiz();return}if(t.id==='startPersonalQuiz'){startPersonalQuiz();return}if(t.id==='startQuiz'||t.id==='restartQuiz'){startQuiz();return}if(t.id==='nextQuestion'){nextQuestion();return}if(t.id==='redoWrong'){startQuiz(true);return}if(t.id==='clearWrong'){confirmClear('wrong');return}});
 $('analyzeBtn').addEventListener('click',analyze);$('goQuiz').addEventListener('click',()=>startQuiz());$('learnInput').addEventListener('input',()=>{const n=graphemeCount($('learnInput').value);$('counter').textContent=n+' / 100 字';$('counter').style.color=n>100?'#ad3535':'';$('analyzeBtn').disabled=n>100});$('vocabSearch').addEventListener('input',renderVocab);$('categoryFilter').addEventListener('change',renderVocab);$('clearHistory').addEventListener('click',()=>confirmClear('history'));$('clearQuizHistory').addEventListener('click',()=>confirmClear('quiz'));$('exportLearningData').addEventListener('click',exportLearningData);for(const key of ['difficulty','toneStyle','speaker','slowRate','aiModel']){$(key).value=store[key];$(key).addEventListener('change',()=>{store[key]=$(key).value;persist()})}
 setupExamples();renderVocab();renderReviewPanel();renderQuiz();
 </script>
