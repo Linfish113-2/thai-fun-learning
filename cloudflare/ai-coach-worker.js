@@ -43,7 +43,7 @@ function choiceFromAI(answer){
   try{const x=JSON.parse(found[0]);return ALLOWED_TOOLS.includes(x.tool)?x.tool:null}catch{return null}
 }
 async function runAI(env,messages,maxTokens=220){
-  const result=await env.AI.run(MODEL,{messages,max_completion_tokens:maxTokens,temperature:0.2});
+  const result=await env.AI.run(MODEL,{messages,max_completion_tokens:maxTokens,temperature:0.2,chat_template_kwargs:{enable_thinking:false}});
   const output=typeof result?.response==='string'?result.response:
     typeof result?.choices?.[0]?.message?.content==='string'?result.choices[0].message.content:'';
   return clean(output,1800);
