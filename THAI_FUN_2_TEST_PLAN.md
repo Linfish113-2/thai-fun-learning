@@ -102,3 +102,19 @@
 | 真實 Android／Edge／泰語音色 | 尚待真人驗收 | 不能用程式或無音訊的遠端瀏覽器代替真人聆聽 |
 
 如需查驗 AI 模型 20 例輸出，見 [實測比較報告](quality/translation-benchmark-20261130.md)；測試輸入與草稿參考值位於 `quality/translation-golden-cases.json`。
+
+## 2026-11-30：五題音檔及 AI 多步驟規劃補強
+
+| 功能 | 結果 | 實測內容 |
+| --- | --- | --- |
+| 五題聽力音檔 | 已完成檔案生成 | 50 個 WAV 於 GitHub Actions 成功生成並上傳至 `audio/` |
+| 公開網站播放資源 | 通過抽查 | `word-01`, `08`, `17`, `33`, `50` HTTP 200，MIME `audio/wav`，Chrome 正確讀取 duration |
+| 慢速音檔 | 程式測試通過 | 用戶可選 0.50×／0.68×，主動點播放 |
+| 音訊缺失備援 | 已實作 | 音檔 `onerror` 或 `play()` 失敗可回退 Web Speech API |
+| 逐題 AI 錯誤解釋 | 實際網站通過 | Chrome 模擬 2/5：三個錯題，取得三份 AI 文字解釋 |
+| 多步驟 AI Planning | 真實後端通過 | HTTP 200，五步工具資料與模型二次審查皆回傳 |
+| 2/5 展示模式 | 實際網站通過 | 不寫入原有使用者紀錄；可一鍵顯示 3 個錯題和下一輪推薦 |
+| Node.js 品質回歸 | 28 項通過 | GitHub Actions 語法、詞庫、題庫、前端音訊與後端輸入驗證 |
+| 真人泰語聲調及實機裝置 | 尚未完成 | 不能由程式測試冒稱母語者或 Android／Edge 真人驗收 |
+
+音檔的版權、波形與公開播放測試詳見 [AUDIO_WAV_LIVE_20261130.md](quality/AUDIO_WAV_LIVE_20261130.md)。
