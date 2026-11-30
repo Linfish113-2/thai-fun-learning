@@ -27,3 +27,11 @@
 - 到「我的收藏」查看每題作答及學習進步圖表。
 
 保留原網站： https://linfish113-2.github.io/thai-fun-learning/
+
+## 真正的 WAV 音檔生成結果：已成功完成
+
+- [GitHub Actions 50 個 WAV 生成工作](https://github.com/Linfish113-2/thai-fun-learning/actions/runs/46365771951)：成功。
+- `audio/word-01.wav` 至 `word-50.wav` 已上傳至 GitHub 主分支，`audio/manifest.json` 有 50 個詞條。
+- GitHub Pages 全部音檔可由固定相對路徑取得，5 個公開 URL 抽查及瀏覽器解析測試成功。
+- [完整版音檔公開測試紀錄](AUDIO_WAV_LIVE_20261130.md)。
+- 本音檔為 Meta MMS 泰文 AI 合成；不是泰國人真人錄音，也尚未完成發音自然度審查。
