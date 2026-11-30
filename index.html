@@ -55,7 +55,7 @@ function refreshResult(){let r=$('learnResults');if(r.dataset.lastType==='word'&
 function addHistory(type,id,input){store.history.unshift({type,id,input,when:new Date().toISOString()});persist()}
 function normalized(s){return s.normalize('NFKC').replace(/[\s。！？!?.,，、；;]+/g,'').toLowerCase()}
 // AI call does not send any private key. All user-facing strings are escaped before insertion.
-const API_LEARN='https://thai-ai-test.auxxer20y.workers.dev/api/learn';
+const API_LEARN='https://thai-fun-translate-2.auxxer20y.workers.dev/api/learn';
 let aiBusy=false;
 let latestAiSnapshot=null;
 function aiWordHTML(w){
@@ -76,7 +76,7 @@ async function runOnlineAI(text,mode){
   aiBusy=true;
   const btn=$('analyzeBtn'), previous=btn.textContent;
   btn.disabled=true;btn.textContent='AI 正在分析…';
-  output('<div class="resultcard" role="status">正在使用免費 Cloudflare Workers AI 分析，最多等待 30 秒。請勿送出個人敏感資料。</div>','','');
+  output('<div class="resultcard" role="status">正在使用更新後的 Cloudflare Workers AI 分析，最多等待 30 秒。請勿送出個人敏感資料。</div>','','');
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),30000);
   try{
