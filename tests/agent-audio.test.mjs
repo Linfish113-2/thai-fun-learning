@@ -65,3 +65,25 @@ test('Multi-step agent integrates model proposal, validation and reflection',()=
   assert.ok(script.includes('async function requestDeepPlan()'));
   assert.ok(script.includes('AI 多步驟規劃並測驗'));
 });
+
+
+test('All 50 quiz terms map to real WAV asset paths with safe playback fallback',()=>{
+  const data=JSON.parse(html.split('\n').find(x=>x.startsWith('const DATA=')).slice(11,-1));
+  assert.equal(data.words.length,50);
+  assert.ok(script.includes("const QUIZ_AUDIO_FILES=Object.fromEntries(DATA.words.map((w,i)"));
+  assert.ok(script.includes("'audio/word-'+String(i+1).padStart(2,'0')+'.wav'"));
+  assert.ok(script.includes("new Audio(file)"));
+  assert.ok(script.includes('clip.onerror=fallback'));
+  assert.ok(script.includes('tts(thai,slow)'));
+  assert.ok(html.includes('data-quiz-audio='));
+  assert.ok(html.includes('data-quiz-audio-slow='));
+});
+test('Repeatable audio generation includes 50 words and noncommercial source license',()=>{
+  const source=readFileSync(new URL('../scripts/generate_thai_audio.py',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../.github/workflows/thai-audio.yml',import.meta.url),'utf8');
+  assert.ok(source.includes('facebook/mms-tts-tha'));
+  assert.ok(source.includes('CC BY-NC 4.0'));
+  assert.ok(source.includes('assert len(words) == 50'));
+  assert.ok(workflow.includes('python scripts/generate_thai_audio.py'));
+  assert.ok(workflow.includes('contents: write'));
+});
