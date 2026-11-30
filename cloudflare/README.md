@@ -49,3 +49,10 @@ Cloudflare Worker 已上傳並部署，綁定的 AI 和兩組 Rate Limiting 已�
 新翻譯服務提供 `POST /api/learn`，原始碼在 `cloudflare/ai-translate-worker.js`。綁定 `TRANSLATE_LIMITER` 單來源 5 次／分鐘、`TRANSLATE_GLOBAL` 全部 35 次／分鐘。
 
 **實際連線測試**：由公開網站同源發送「我想喝水」取得 HTTP 200，正確回傳 `ฉันอยากดื่มน้ำ`、「我想喝水」，並分出 `ฉัน`、`อยาก`、`ดื่ม`、`น้ำ`。但單一測試成功不能證明其他所有翻譯都正確，仍需泰語使用者驗收。
+
+## 2026-11-30 進階 API
+
+- AI 教練 Worker 新增 `POST /api/quiz`：接收最近一次測驗成績及最多 20 個固定詞庫候選；模型只回傳五個要測的泰文，後端確認選出的五個詞均在候選內、無重複。所有中文標準答案由前端內建詞庫產生。
+- 翻譯 Worker 新增可選 `model: "qwen"`，對應 `@cf/qwen/qwen3.8-27b`，預設仍是 Gemma 4。若 Qwen 和 Gemma 4 產出不同泰文則 HTTP 422，避免未核對的實驗翻譯直接當教材。
+- 兩個 Worker 沿用原本的 Origin、Body 限制與 Cloudflare 原生 Rate Limiting 綁定。第三方 Google 翻譯只在使用者點擊後由瀏覽器開啟，本站不代理第三方音訊或偷偷傳送文字。
+- 本 repo 的 `quality/translation-benchmark-20261130.md` 記錄 20 例真實模型推論；不能將輸出文字一致性視為泰語母語者認證。

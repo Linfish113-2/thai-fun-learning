@@ -1,0 +1,187 @@
+{
+  "title": "Thai Fun 2.0 language regression cases",
+  "version": "2026-11-30",
+  "methodology": "Structural and model-output comparisons only. The original corpus has NOT undergone comprehensive native-speaker certification.",
+  "cases": [
+    {
+      "id": "CN-S01",
+      "input": "我喜歡吃飯。",
+      "mode": "translate",
+      "expectedThai": "ฉันชอบกินข้าว",
+      "category": "food_drink",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S02",
+      "input": "要不要一起出去玩？",
+      "mode": "translate",
+      "expectedThai": "ไปเที่ยวกันไหม",
+      "category": "friends_chat",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S03",
+      "input": "這個食物很好吃。",
+      "mode": "translate",
+      "expectedThai": "อาหารนี้อร่อย",
+      "category": "food_drink",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S04",
+      "input": "火車站在哪裡？",
+      "mode": "translate",
+      "expectedThai": "สถานีรถไฟอยู่ที่ไหน",
+      "category": "travel_transport",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S05",
+      "input": "今天有作業。",
+      "mode": "translate",
+      "expectedThai": "วันนี้มีการบ้าน",
+      "category": "school_study",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S06",
+      "input": "我想喝水。",
+      "mode": "translate",
+      "expectedThai": "ฉันอยากดื่มน้ำ",
+      "category": "daily_life",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S07",
+      "input": "我今天在家。",
+      "mode": "translate",
+      "expectedThai": "วันนี้ฉันอยู่บ้าน",
+      "category": "daily_life",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S08",
+      "input": "我想睡覺。",
+      "mode": "translate",
+      "expectedThai": "ฉันอยากนอน",
+      "category": "daily_life",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S09",
+      "input": "我想念朋友。",
+      "mode": "translate",
+      "expectedThai": "ฉันคิดถึงเพื่อน",
+      "category": "friends_chat",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S10",
+      "input": "我喜歡和朋友聊天。",
+      "mode": "translate",
+      "expectedThai": "ฉันชอบคุยกับเพื่อน",
+      "category": "friends_chat",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S11",
+      "input": "請不要加辣椒。",
+      "mode": "translate",
+      "expectedThai": "ขอไม่ใส่พริก",
+      "category": "food_drink",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S12",
+      "input": "機場在哪裡？",
+      "mode": "translate",
+      "expectedThai": "สนามบินอยู่ที่ไหน",
+      "category": "travel_transport",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S13",
+      "input": "我有火車票。",
+      "mode": "translate",
+      "expectedThai": "ฉันมีตั๋วรถไฟ",
+      "category": "travel_transport",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S14",
+      "input": "我在看書／讀書。",
+      "mode": "translate",
+      "expectedThai": "ฉันอ่านหนังสือ",
+      "category": "school_study",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "CN-S15",
+      "input": "今天有考試。",
+      "mode": "translate",
+      "expectedThai": "วันนี้มีสอบ",
+      "category": "school_study",
+      "kind": "Chinese to Thai",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "TH-S01",
+      "input": "ฉันชอบกินข้าว",
+      "mode": "sentence",
+      "expectedThai": "ฉันชอบกินข้าว",
+      "category": "food_drink",
+      "kind": "Thai sentence analysis",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "TH-S06",
+      "input": "ฉันอยากดื่มน้ำ",
+      "mode": "sentence",
+      "expectedThai": "ฉันอยากดื่มน้ำ",
+      "category": "daily_life",
+      "kind": "Thai sentence analysis",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "TH-S09",
+      "input": "ฉันคิดถึงเพื่อน",
+      "mode": "sentence",
+      "expectedThai": "ฉันคิดถึงเพื่อน",
+      "category": "friends_chat",
+      "kind": "Thai sentence analysis",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "TH-S11",
+      "input": "ขอไม่ใส่พริก",
+      "mode": "sentence",
+      "expectedThai": "ขอไม่ใส่พริก",
+      "category": "food_drink",
+      "kind": "Thai sentence analysis",
+      "referenceStatus": "draft; native review pending"
+    },
+    {
+      "id": "TH-S12",
+      "input": "สนามบินอยู่ที่ไหน",
+      "mode": "sentence",
+      "expectedThai": "สนามบินอยู่ที่ไหน",
+      "category": "travel_transport",
+      "kind": "Thai sentence analysis",
+      "referenceStatus": "draft; native review pending"
+    }
+  ]
+}

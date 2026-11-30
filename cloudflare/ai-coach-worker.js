@@ -48,6 +48,42 @@ async function runAI(env,messages,maxTokens=220){
     typeof result?.choices?.[0]?.message?.content==='string'?result.choices[0].message.content:'';
   return clean(output,1800);
 }
+
+function validateQuiz(payload){
+  if(!payload||typeof payload!=='object'||!Array.isArray(payload.candidates)||payload.candidates.length<5||payload.candidates.length>20)throw Error('候選單字數量不正確');
+  const score=payload.score===null?null:Number(payload.score);
+  if(score!==null&&(!Number.isInteger(score)||score<0||score>5))throw Error('測驗分數不正確');
+  const seen=new Set();
+  const candidates=payload.candidates.map(c=>{
+    const thai=clean(c?.thai,40),zh=clean(c?.zh,90);
+    if(!/^[\u0e00-\u0e7f ]{1,40}$/.test(thai)||!zh||seen.has(thai))throw Error('候選單字格式或重複');
+    seen.add(thai);
+    return {thai,zh,incorrect:Math.min(1000,Math.max(0,Number(c?.incorrect)||0)),attempts:Math.min(1000,Math.max(0,Number(c?.attempts)||0))};
+  });
+  return {score,candidates};
+}
+function selectedFromAI(text,candidates){
+  const raw=typeof text==='string'?text:'';
+  const match=raw.match(/\{[\s\S]{1,1200}\}/);
+  if(!match)return null;
+  try{
+    const parsed=JSON.parse(match[0]);
+    const selected=parsed?.selected;
+    const allowed=new Set(candidates.map(x=>x.thai));
+    if(!Array.isArray(selected)||selected.length!==5||new Set(selected).size!==5||!selected.every(x=>typeof x==='string'&&allowed.has(x)))return null;
+    return selected;
+  }catch{return null}
+}
+async function generateAIQuiz(env,input,origin){
+  const prompt='你是初學泰文的複習題規劃者。從傳入 candidates 清單中選擇恰好五個不同的 Thai 單字，必須從候選 thai 欄位逐字複製，不得改字、不得自己造新字。優先考慮 incorrect 次數高且 attempts 已學習的詞彙，再混合 attempts=0 的新詞。輸出唯一 JSON 物件，例如 {"selected":["ฉัน","วันนี้","มี","อยู่","น้ำ"]}，不得回傳其他說明或答案。';
+  let raw='';
+  try{raw=await runAI(env,[{role:'system',content:prompt},{role:'user',content:JSON.stringify(input)}],320)}
+  catch(e){return response({error:'AI 選題暫時不可用，請使用規則式出題。',fallback:true},503,origin)}
+  const selected=selectedFromAI(raw,input.candidates);
+  if(!selected)return response({error:'AI 選題未通過固定詞庫驗證，請使用規則式出題。',fallback:true},503,origin);
+  return response({selected,source:'model-selected Thai words from provided dictionary candidates only',disclaimer:'正確答案與三個中文選項均由前端已收錄的固定詞庫生成，AI 沒有產生標準答案。'},200,origin);
+}
+
 export default {
   async fetch(request,env){
     const origin=request.headers.get('Origin');
@@ -62,7 +98,7 @@ export default {
       const toolset=tools(sample);
       return response({ok:toolset.find_weak_words().weak.length===1&&toolset.find_example_sentences().sentences.length===1,availableTools:ALLOWED_TOOLS});
     }
-    if(url.pathname!=='/api/coach')return response({error:'Not found'},404,origin);
+    if(url.pathname!=='/api/coach'&&url.pathname!=='/api/quiz')return response({error:'Not found'},404,origin);
     if(request.method!=='POST')return response({error:'Method not allowed'},405,origin);
     if(origin!==ORIGIN)return response({error:'Origin not allowed'},403,origin);
     if(Number(request.headers.get('content-length')||0)>5000)return response({error:'Payload too large'},413,origin);
@@ -76,9 +112,11 @@ export default {
     try{
       const raw=await request.text();
       if(raw.length>5000)return response({error:'Payload too large'},413,origin);
-      input=validate(JSON.parse(raw));
+      const payload=JSON.parse(raw);
+      input=url.pathname==='/api/quiz'?validateQuiz(payload):validate(payload);
     }catch(e){return response({error:String(e.message||'資料格式錯誤').slice(0,90)},400,origin)}
     if(!env.AI)return response({error:'AI binding unavailable'},503,origin);
+    if(url.pathname==='/api/quiz')return generateAIQuiz(env,input,origin);
     const available=tools(input);
     const sys='你是泰文初學者的學習規劃助理。先選擇最適合的一個工具，僅輸出 JSON：{"tool":"find_weak_words"} 或 {"tool":"find_example_sentences"} 或 {"tool":"build_study_plan"}，不得加入其他文字。工具用途：find_weak_words 找出錯誤最多的單字；find_example_sentences 查詞庫例句；build_study_plan 讀取規則式複習方案。必須依使用者分數及弱點選擇。';
     let selected=null;
