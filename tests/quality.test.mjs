@@ -20,9 +20,9 @@ function makeReview(store){
 function makeQuiz(store,review){
   const body=script.slice(script.indexOf('function quizItem(w,all){'),script.indexOf('function renderQuiz(){'));
   return new Function(
-    'DATA','store','shuffle','normalized','persist','renderQuiz','renderReviewPanel','navigate','showToast','getReviewPlan','
-    'let quiz=null;\n'+body+'\nreturn {startQuiz,startPersonalQuiz,chooseAnswer,nextQuestion,peek:()=>quiz};'
-  )(DATA,store,shuffle,normalized,()=>true,()=>{},()=>{},()=>{},()=>{},review.getReviewPlan,()=>null);
+    'DATA','store','shuffle','normalized','persist','renderQuiz','renderReviewPanel','navigate','showToast','getReviewPlan',
+    'const $=()=>null;\nlet quiz=null;\n'+body+'\nreturn {startQuiz,startPersonalQuiz,chooseAnswer,nextQuestion,peek:()=>quiz};'
+  )(DATA,store,shuffle,normalized,()=>true,()=>{},()=>{},()=>{},()=>{},review.getReviewPlan);
 }
 test('HTML JavaScript syntax',()=>assert.doesNotThrow(()=>new Function(script)));
 test('preserves 50 unique words and 15 sentences with dictionary tokens',()=>{
