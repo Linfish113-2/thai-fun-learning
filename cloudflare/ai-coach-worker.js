@@ -144,7 +144,7 @@ async function generateDeepPlan(env,input,origin){
   if(reflected.length!==5||new Set(reflected).size!==5||!reflected.every(t=>allowed.has(t)))reflected=fallback;
   steps.push({tool:'reflect_and_validate',result:reflected,modelReviewed:reviewed});
   return response({selected:reflected,reason:proposalReason,reflection:reflectionReason,
-    steps,relatedSentences:related,modelProposed,modelReviewed,
+    steps,relatedSentences:related,modelProposed,modelReviewed:reviewed,
     note:'受限的多步驟規劃／反思；工具與輸出均受固定教材限制，不是無限制的自主 Agent。'},200,origin);
 }
 function validateExplanations(payload){
