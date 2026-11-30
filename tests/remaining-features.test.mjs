@@ -54,7 +54,7 @@ test('Workers retain origin checks and platform rate limiting',()=>{
 });
 test('AI quiz validator rejects duplicate and unknown answers',()=>{
   const body=coach.slice(coach.indexOf('function validateQuiz('),coach.indexOf('async function generateAIQuiz('));
-  const fn=new Function(body+'return {validateQuiz,selectedFromAI};')();
+  const fn=new Function('clean',body+'return {validateQuiz,selectedFromAI};')((v,n=80)=>typeof v==='string'?v.trim().slice(0,n):'');
   const candidates=['ฉัน','อยาก','ดื่ม','น้ำ','วันนี้','พรุ่งนี้'].map(thai=>({thai,zh:'示例',attempts:1,incorrect:0}));
   const valid=fn.validateQuiz({score:3,candidates});
   assert.equal(valid.candidates.length,6);
