@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run unit and data consistency checks
-        run: node --test tests/quality.test.mjs
+        run: node --test tests/*.test.mjs
