@@ -1,7 +1,7 @@
 // Thai Fun 2.0 — bounded learning coach with model-selected tool and rule-based fallback.
 const ORIGIN='https://linfish113-2.github.io';
 const ALLOWED_TOOLS=['find_weak_words','find_example_sentences','build_study_plan'];
-const MODEL='@cf/meta/llama-3.1-8b-instruct';
+const MODEL='@cf/google/gemma-4-26b-a4b-it';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 function response(value,status=200,origin=null){
   const h={...headers};
@@ -43,8 +43,10 @@ function choiceFromAI(answer){
   try{const x=JSON.parse(found[0]);return ALLOWED_TOOLS.includes(x.tool)?x.tool:null}catch{return null}
 }
 async function runAI(env,messages,maxTokens=220){
-  const result=await env.AI.run(MODEL,{messages,max_tokens:maxTokens,temperature:0.2});
-  return clean(result?.response,1800);
+  const result=await env.AI.run(MODEL,{messages,max_completion_tokens:maxTokens,temperature:0.2});
+  const output=typeof result?.response==='string'?result.response:
+    typeof result?.choices?.[0]?.message?.content==='string'?result.choices[0].message.content:'';
+  return clean(output,1800);
 }
 export default {
   async fetch(request,env){
