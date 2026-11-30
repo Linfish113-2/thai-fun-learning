@@ -12,7 +12,7 @@ const shuffle=a=>[...a].reverse();
 const normalized=s=>s.normalize('NFKC').replace(/[\s。！？!?.,，、；;]+/g,'').toLowerCase();
 const blankStore=()=>({favorites:[],history:[],quizHistory:[],wrong:[],wordStats:{}});
 function makeReview(store){
-  const body=script.slice(script.indexOf('function getReviewPlan(){'),script.indexOf('function quizItem(w,all){'));
+  const body=script.slice(script.indexOf('function getReviewPlan(source=store){'),script.indexOf('function quizItem(w,all){'));
   return new Function('DATA','store','esc','$','showToast',body+
     '\nreturn {getReviewPlan,getLinkedSentences,getStudyTip};'
   )(DATA,store,esc,()=>({}),()=>{});
