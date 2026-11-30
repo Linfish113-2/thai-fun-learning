@@ -40,3 +40,12 @@ Cloudflare Worker 已上傳並部署，綁定的 AI 和兩組 Rate Limiting 已�
 - `GET /self-check`
 
 注意：公開入口僅用於提供基礎狀態；**不能**以 GET 健康檢查通過代替實際 POST 與模型結果驗收。
+
+
+## 2026-11-30 翻譯服務升級
+
+由於舊版翻譯服務在實際測試中，針對「我想喝水」回傳了錯誤的泰文與中文內容，已建立另一個獨立的 `thai-fun-translate-2` Worker，使用 `@cf/google/gemma-4-26b-a4b-it` 模型，更新了 Prompt 及 JSON 欄位、句子詞彙包含關係的驗證；GitHub 前端改用新翻譯 API，並保留原 Worker 不覆寫供追溯。
+
+新翻譯服務提供 `POST /api/learn`，原始碼在 `cloudflare/ai-translate-worker.js`。綁定 `TRANSLATE_LIMITER` 單來源 5 次／分鐘、`TRANSLATE_GLOBAL` 全部 35 次／分鐘。
+
+**實際連線測試**：由公開網站同源發送「我想喝水」取得 HTTP 200，正確回傳 `ฉันอยากดื่มน้ำ`、「我想喝水」，並分出 `ฉัน`、`อยาก`、`ดื่ม`、`น้ำ`。但單一測試成功不能證明其他所有翻譯都正確，仍需泰語使用者驗收。
