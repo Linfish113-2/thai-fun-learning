@@ -18,8 +18,8 @@ test('all 50 built-in words get stable, unique WAV filenames',()=>{
 });
 test('quiz prompt and post-answer feedback call exactly the same WAV player',()=>{
   assert.ok(quizView.includes('data-quiz-audio="${esc(q.thai)}" aria-label="播放第'));
-  assert.ok(quizView.includes('data-quiz-audio="${esc(q.thai)}" aria-label="重播與題目相同的泰文 WAV 音檔"'));
-  assert.ok(quizView.includes('▶ 重播題目音檔'));
+  assert.ok(quizView.includes('data-quiz-audio="${esc(q.thai)}" aria-label="重播與題目相同的泰文聲音"'));
+  assert.ok(quizView.includes('▶ 重播題目${QUIZ_AUDIO_FILES[q.thai]'));
   assert.ok(!quizView.includes('data-speak="${esc(q.thai)}">▶ 播放泰語'));
 });
 test('word cards choose the same WAV for known words, TTS only for novel words',()=>{
