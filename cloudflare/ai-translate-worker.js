@@ -46,11 +46,53 @@ async function songAnalysis(x,env,origin){
  return send({ok:true,result,mode:input.excerpt?'user-provided-excerpt':'title-only',
    notice:'AI 僅分析提供的歌名或短摘錄，未讀取全曲歌詞；語義、斷詞與發音均待核對。'},200,origin);
 }
+
+// Fixed editorial references for song-title quiz questions (NOT from model-written lyrics).
+// Any terms from external AI analysis are NOT added to this server-side answer key.
+const SONG_REVIEW_REFERENCE={
+ 'tilly-until':{'ถ้า':'如果','เรา':'我們','อีก':'再次','เจอ':'遇見','กัน':'一起'},
+ 'nont-melt':{'โต๊ะ':'桌子','ริม':'旁邊、邊緣','ฉัน':'我','ชอบ':'喜歡','คุย':'聊天；交談'},
+ 'three-rain':{'ฝน':'雨','ตก':'落下、降落','ไหม':'嗎、要不要（問句助詞）','วันนี้':'今天','น้ำ':'水'},
+ 'ink-erase':{'ลบ':'刪除','ไม่ได้':'不能、沒有辦法','ช่วย':'幫助','ลืม':'忘記','ให้':'給；讓'}
+};
+function validateSongWrong(x){
+ const bank=SONG_REVIEW_REFERENCE[x?.songId];
+ if(!bank||!Array.isArray(x?.wrong)||x.wrong.length<1||x.wrong.length>5)throw Error('歌曲或錯題資料無效');
+ const seen=new Set();
+ return {songId:x.songId,wrong:x.wrong.map(v=>{
+  const thai=typeof v?.thai==='string'?v.thai:'',picked=typeof v?.picked==='string'?v.picked.trim():'';
+  if(!Object.hasOwn(bank,thai)||seen.has(thai)||!picked||picked.length>90||picked===bank[thai])throw Error('錯題不在固定歌名詞庫中');
+  seen.add(thai);
+  return {thai,picked,correct:bank[thai]};
+ })};
+}
+function fallbackSongWrong(wrong){
+ return wrong.map(w=>({thai:w.thai,explanation:'這題選了「'+w.picked+'」，固定歌名／主題補充詞庫的參考答案是「'+w.correct+'」。',
+  tip:'建議先聽泰語發音，再遮住中文重新回想。',source:'fixed-song-reference'}));
+}
+async function songWrongReview(x,env,origin){
+ let input;try{input=validateSongWrong(x)}catch(e){return send({ok:false,error:e.message},400,origin)}
+ const system='你是謹慎的繁體中文泰文學習助教。給定 songId 和固定教材的錯題列表，解釋每個人類整理的泰文字詞意思差異，這不是整首歌詞內容。只能輸出有效 JSON：{"items":[{"thai":"原單字","explanation":"繁中解釋","tip":"繁中練習建議"}]}。每道錯題一筆、按原順序。必須保留 thai 原字、不改 correct 標準答案。不要編造歌詞、翻譯未提供的歌曲段落、羅馬拼音或聲調。每題 explanation 60 個中文字以內、tip 45 個中文字以內。歌名字詞及標準答案都還未經母語者完整核對。';
+ let chosen=null;
+ try{
+  const r=await env.AI.run(MODEL,{messages:[{role:'system',content:system},{role:'user',content:JSON.stringify(input)}],
+    temperature:0.15,max_completion_tokens:730,chat_template_kwargs:{enable_thinking:false}});
+  const raw=typeof r?.response==='string'?r.response:r?.choices?.[0]?.message?.content||'';
+  const parsed=extractJSONObject(raw);
+  if(Array.isArray(parsed?.items)&&parsed.items.length===input.wrong.length&&parsed.items.every((w,i)=>
+    w?.thai===input.wrong[i].thai&&typeof w.explanation==='string'&&w.explanation.trim()&&w.explanation.length<=180&&
+    typeof w.tip==='string'&&w.tip.trim()&&w.tip.length<=140)){
+    chosen=parsed.items.map(w=>({thai:w.thai,explanation:w.explanation,tip:w.tip}));
+  }
+ }catch{}
+ return send({ok:true,items:chosen||fallbackSongWrong(input.wrong),source:chosen?'ai-generated-unverified':'fixed-song-reference-fallback',
+  notice:'本功能僅比較固定歌名詞庫與已選的中文選項，不代表已核對整首歌詞。'},200,origin);
+}
 export default{async fetch(request,env){
  const origin=request.headers.get('Origin'),path=new URL(request.url).pathname;
  if(request.method==='OPTIONS')return origin===ORIGIN?new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type'}}):new Response(null,{status:403});
  if(request.method==='GET'&&path==='/health')return send({ok:true,models:{default:MODEL,optional:QWEN_MODEL},limiter:!!env.TRANSLATE_LIMITER&&!!env.TRANSLATE_GLOBAL});
- if(path!=='/api/learn'&&path!=='/api/song')return send({error:'Not found'},404,origin);
+ if(path!=='/api/learn'&&path!=='/api/song'&&path!=='/api/song-review')return send({error:'Not found'},404,origin);
  if(request.method!=='POST'||origin!==ORIGIN)return send({ok:false,error:'Request denied'},403,origin);
  if(!env.AI||!env.TRANSLATE_LIMITER||!env.TRANSLATE_GLOBAL)return send({ok:false,error:'Service not ready'},503,origin);
  if(Number(request.headers.get('content-length')||0)>3000)return send({ok:false,error:'Too long'},413,origin);
@@ -58,6 +100,7 @@ export default{async fetch(request,env){
  if(!p.success||!g.success)return send({ok:false,error:'AI 使用太頻繁，請稍後重試'},429,origin);
  let x;try{const raw=await request.text();if(raw.length>3000)throw Error();x=JSON.parse(raw)}catch{return send({ok:false,error:'Invalid JSON'},400,origin)}
  if(path==='/api/song')return songAnalysis(x,env,origin);
+ if(path==='/api/song-review')return songWrongReview(x,env,origin);
  const text=x?.text;
  if(typeof text!=='string'||!text.trim()||text.length>200||!['translate','sentence','word'].includes(x.mode)||!['beginner','intermediate','advanced'].includes(x.level)||!['casual','polite'].includes(x.style)||!['male','female','unspecified'].includes(x.speaker))return send({ok:false,error:'Invalid input'},400,origin);
  const selectedModel=x.model==='qwen'?QWEN_MODEL:MODEL;
