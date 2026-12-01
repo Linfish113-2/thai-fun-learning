@@ -18,7 +18,7 @@ test('Music page and existing quiz/50-word/15-sentence corpus coexist',()=>{
  for(const value of ['id="page-songs"','data-page="songs"','id="songMood"','id="songLevel"','id="songTitle"','id="songArtist"','id="songExcerpt"','id="analyzeSong"','id="songAnalyzeResults"']){
   assert.ok(html.includes(value),'Missing music UI: '+value);
  }
- assert.ok(script.includes("if(target==='songs')renderSongs()"));
+ assert.ok(script.includes("if(target==='songs'){renderSongs()"));
  assert.ok(script.includes('function playQuizClip('));
 });
 test('Curated official MV metadata is fixed, verified and contains no lyrics',()=>{
