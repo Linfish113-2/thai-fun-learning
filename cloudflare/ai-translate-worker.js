@@ -1,17 +1,63 @@
 const ORIGIN='https://linfish113-2.github.io',MODEL='@cf/google/gemma-4-26b-a4b-it',QWEN_MODEL='@cf/qwen/qwen3.8-27b',PROMPT="你是謹慎熟悉繁體中文與泰文的老師，將中文自然翻成泰文或拆解泰文。只輸出 JSON 物件，欄位 thai,zh,en,explanation,words，其中 words 為 {thai,zh,en} 陣列，詞彙必須在完整泰文中。不要生成拼音或聲調。翻譯我想喝水時，泰文應是 ฉันอยากดื่มน้ำ，繁體中文是我想喝水。若 speaker 不指定，不亂添加性別助詞。內容均標為待核對。";
 function send(body,status=200,origin=''){const h={'Content-Type':'application/json','Cache-Control':'no-store'};if(origin===ORIGIN)h['Access-Control-Allow-Origin']=ORIGIN;return new Response(JSON.stringify(body),{status,headers:h})}
 function check(x){return x&&typeof x.thai==='string'&&/[\u0e00-\u0e7f]/.test(x.thai)&&typeof x.zh==='string'&&/[\u3400-\u9fff]/.test(x.zh)&&typeof x.en==='string'&&typeof x.explanation==='string'&&Array.isArray(x.words)&&x.words.length>0&&x.words.length<=15&&x.words.every(w=>typeof w.thai==='string'&&x.thai.includes(w.thai)&&typeof w.zh==='string'&&typeof w.en==='string')}
+
+// A learning aid for a manually supplied SHORT Thai excerpt or song title.
+// Never downloads, reconstructs, or reproduces a complete copyrighted song.
+const SONG_SYSTEM='你是謹慎的泰語歌曲學習老師。你只能看到使用者提供的歌曲名稱、歌手和最多 160 字短摘錄。不能假裝已讀過整首歌，也不能搜尋、補寫、續寫或重製任何未提供的歌詞。只輸出有效 JSON 物件，欄位 title_zh, theme_zh, mood_zh, grammar_zh, learning_tip, words。words 是最多 8 個物件，各有 thai, zh, en, note。每一個 words.thai 必須逐字出現在使用者提供的泰文歌名或泰文摘錄內，優先拆解短句中重要泰文，不能創造新詞。不要輸出整首歌詞、長段逐字引用、羅馬拼音或泰語聲調，不要把唱歌旋律當成標準聲調。只提供繁體中文學習解釋。沒有摘錄時，theme_zh 只能談歌名透露的可能意涵，不能自稱知道歌曲全篇內容。若有摘錄，必須說清只是根據提供的片段理解，不代表整首歌曲的意思。請溫和、簡潔、具體，不要加入 Markdown。';
+function songTrim(x,n){return typeof x==='string'?x.trim().slice(0,n):''}
+function extractJSONObject(x){
+ if(typeof x!=='string')return null;
+ try{return JSON.parse(x)}catch{}
+ const a=x.indexOf('{'),b=x.lastIndexOf('}');
+ if(a<0||b<a)return null;
+ try{return JSON.parse(x.slice(a,b+1))}catch{return null}
+}
+function validateSongRequest(x){
+ if(!x||typeof x!=='object'||Array.isArray(x))throw Error('請求格式錯誤');
+ const title=songTrim(x.title,90),artist=songTrim(x.artist,80),excerpt=songTrim(x.excerpt,180);
+ if(!title||title.length>70||artist.length>70||excerpt.length>160)throw Error('歌名、歌手或歌詞片段超過限制');
+ if(!/[\u0e00-\u0e7f]/.test(title+excerpt))throw Error('請提供泰文歌名或一小段泰文歌詞');
+ if(/[\r\n]/.test(title)||/[\r\n]/.test(artist))throw Error('歌名和歌手請勿換行');
+ return {title,artist,excerpt};
+}
+function validateSongOutput(raw,input){
+ const x=extractJSONObject(raw);
+ if(!x||typeof x!=='object'||!Array.isArray(x.words)||x.words.length>8)return null;
+ const fields=['title_zh','theme_zh','mood_zh','grammar_zh','learning_tip'];
+ if(!fields.every(k=>typeof x[k]==='string'&&x[k].trim()&&x[k].length<=700))return null;
+ const source=input.title+'\n'+input.excerpt;
+ const words=x.words.filter(w=>w&&typeof w.thai==='string'&&w.thai.length>0&&w.thai.length<=40&&/[\u0e00-\u0e7f]/.test(w.thai)&&source.includes(w.thai)&&typeof w.zh==='string'&&w.zh.length<=100&&typeof w.en==='string'&&w.en.length<=100&&typeof w.note==='string'&&w.note.length<=200);
+ if(words.length!==x.words.length)return null;
+ return {title_zh:x.title_zh.slice(0,180),theme_zh:x.theme_zh.slice(0,480),mood_zh:x.mood_zh.slice(0,180),grammar_zh:x.grammar_zh.slice(0,480),learning_tip:x.learning_tip.slice(0,380),
+   words:words.map(w=>({thai:w.thai,zh:w.zh,en:w.en,note:w.note}))};
+}
+async function songAnalysis(x,env,origin){
+ let input;
+ try{input=validateSongRequest(x)}catch(e){return send({ok:false,error:e.message},400,origin)}
+ const sourceContext=input.excerpt?'使用者提供的短篇片段':'只有歌名、沒有歌詞片段';
+ let r;
+ try{
+  r=await env.AI.run(MODEL,{messages:[{role:'system',content:SONG_SYSTEM},{role:'user',content:JSON.stringify({...input,sourceContext})}],temperature:0.15,max_completion_tokens:900,chat_template_kwargs:{enable_thinking:false}});
+ }catch{return send({ok:false,error:'歌曲分析 AI 暫時無法使用，請使用推薦歌單或稍後再試。'},503,origin)}
+ const text=typeof r?.response==='string'?r.response:r?.choices?.[0]?.message?.content||'';
+ const result=validateSongOutput(text,input);
+ if(!result)return send({ok:false,error:'歌曲分析未通過單字來源或格式驗證，請縮短片段重試。'},502,origin);
+ return send({ok:true,result,mode:input.excerpt?'user-provided-excerpt':'title-only',
+   notice:'AI 僅分析提供的歌名或短摘錄，未讀取全曲歌詞；語義、斷詞與發音均待核對。'},200,origin);
+}
 export default{async fetch(request,env){
  const origin=request.headers.get('Origin'),path=new URL(request.url).pathname;
  if(request.method==='OPTIONS')return origin===ORIGIN?new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type'}}):new Response(null,{status:403});
  if(request.method==='GET'&&path==='/health')return send({ok:true,models:{default:MODEL,optional:QWEN_MODEL},limiter:!!env.TRANSLATE_LIMITER&&!!env.TRANSLATE_GLOBAL});
- if(path!=='/api/learn')return send({error:'Not found'},404,origin);
+ if(path!=='/api/learn'&&path!=='/api/song')return send({error:'Not found'},404,origin);
  if(request.method!=='POST'||origin!==ORIGIN)return send({ok:false,error:'Request denied'},403,origin);
  if(!env.AI||!env.TRANSLATE_LIMITER||!env.TRANSLATE_GLOBAL)return send({ok:false,error:'Service not ready'},503,origin);
  if(Number(request.headers.get('content-length')||0)>3000)return send({ok:false,error:'Too long'},413,origin);
  const [p,g]=await Promise.all([env.TRANSLATE_LIMITER.limit({key:(request.headers.get('CF-Connecting-IP')||'unknown').slice(0,80)}),env.TRANSLATE_GLOBAL.limit({key:'all'})]);
  if(!p.success||!g.success)return send({ok:false,error:'AI 使用太頻繁，請稍後重試'},429,origin);
  let x;try{const raw=await request.text();if(raw.length>3000)throw Error();x=JSON.parse(raw)}catch{return send({ok:false,error:'Invalid JSON'},400,origin)}
+ if(path==='/api/song')return songAnalysis(x,env,origin);
  const text=x?.text;
  if(typeof text!=='string'||!text.trim()||text.length>200||!['translate','sentence','word'].includes(x.mode)||!['beginner','intermediate','advanced'].includes(x.level)||!['casual','polite'].includes(x.style)||!['male','female','unspecified'].includes(x.speaker))return send({ok:false,error:'Invalid input'},400,origin);
  const selectedModel=x.model==='qwen'?QWEN_MODEL:MODEL;
