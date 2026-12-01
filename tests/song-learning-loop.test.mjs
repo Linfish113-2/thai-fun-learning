@@ -18,7 +18,7 @@ function makeHarness(saved={}){
     favorites:[],wrong:[],quizHistory:[],wordStats:{},
     songSavedWords:[],songWordStats:{},songStudyHistory:[],songBookmarks:[],...saved
   };
-  const factory=new Function('SONGS','DATA','WORDS','store','normalized','shuffle','quizItem','persist','navigate','showToast','
+  const factory=new Function('SONGS','DATA','WORDS','store','normalized','shuffle','quizItem','persist','navigate','showToast','$','esc',
     'let quiz=null;\n'+ext.replace(/\nrenderSongLoop\(\);\s*$/,'\n')+
     '\nreturn {curatedSongQuizWords,allCuratedSongWords,buildSongQuiz,startSongQuiz,recordSongAnswer,songStats,rankedSongRecommendations,saveSongAnalyzedWord,removeSongAnalyzedWord,SONG_LAST_ANALYSIS,store,getQuiz:()=>quiz};');
   return factory(SONGS,data,WORDS,store,norm,x=>x,quizItem,()=>true,()=>{},()=>{},()=>null,x=>String(x));
